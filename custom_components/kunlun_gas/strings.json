@@ -1,0 +1,91 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "昆仑燃气",
+        "description": "填写燃气账户信息。微信授权 code 从燃气 H5 页面链接里 `?code=` 后面获取，会过期，失效后可重新添加或在选项里更新。",
+        "data": {
+          "wx_code": "微信授权 code",
+          "mdm_code": "燃气公司编码",
+          "mdm_ou_id": "机构 ID",
+          "cookie": "Cookie",
+          "user_code": "户号（可选）",
+          "badge_number": "表号（可选）",
+          "scan_interval": "刷新间隔（小时）"
+        },
+        "data_description": {
+          "wx_code": "必填。从燃气 H5 链接的 ?code= 参数获取，会过期。",
+          "mdm_code": "必填。例如：9AK2（荆门）",
+          "mdm_ou_id": "必填。例如：131800（荆门）",
+          "cookie": "必填。填抓包请求头里的完整 Cookie，例如：Hm_lvt_50d2ea955bb5f06c911650db86967029=1794984889,1796178325; HMACCOUNT=EF228209398E41B2; Hm_lpvt_50d2ea955bb5f06c911650db86967029=1796214532"
+        }
+      },
+      "reauth_confirm": {
+        "title": "重新授权昆仑燃气",
+        "description": "账户 {user_code} 的登录态已失效，请重新填写微信授权 code。",
+        "data": {
+          "wx_code": "微信授权 code"
+        }
+      }
+    },
+    "error": {
+      "invalid_auth": "微信 code 无效或已过期，请重新获取",
+      "cannot_connect": "无法连接燃气服务器，请检查网络",
+      "unknown": "未知错误，请查看日志",
+      "required": "此项为必填"
+    },
+    "abort": {
+      "already_configured": "该燃气账户已添加",
+      "reauth_successful": "重新授权成功"
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "昆仑燃气选项",
+        "description": "当前账户 {user_code}（燃气公司 {mdm_code}）。微信 code 留空表示不修改；填写后会重新登录。",
+        "data": {
+          "wx_code": "新的微信授权 code（留空不修改）",
+          "user_code": "户号",
+          "badge_number": "表号",
+          "cookie": "自定义 Cookie",
+          "scan_interval": "数据刷新间隔（小时）",
+          "months": "月用气统计月数（1-24）",
+          "pay_size": "缴费记录条数（1-50）",
+          "refresh_interval": "Token 刷新间隔（小时）",
+          "skip_hours": "跳过执行的小时"
+        },
+        "data_description": {
+          "cookie": "请求头里的 Cookie，默认 X-Mdm-Code=9AK2（荆门）；留空则沿用添加集成时填写的值。",
+          "scan_interval": "拉取燃气数据的间隔，1~48 小时，默认 6 小时。",
+          "months": "月用气统计的月数，1~24；接口每次最多返回 6 个月，集成会自动分段查询。",
+          "pay_size": "缴费记录每次取多少条，1~50。",
+          "refresh_interval": "刷新 token 和 access_token 的间隔，1~24 小时，默认 1 小时。",
+          "skip_hours": "填 0~23 的数字，英文逗号分隔，默认 1,2,3,4,5,6。定时任务到点时如果正处于这些小时，就直接跳过，不刷新 token、也不拉取数据；留空表示不跳过。"
+        }
+      }
+    },
+    "error": {
+      "invalid_hours": "只能填 0~23 的数字，多个用英文逗号分隔"
+    }
+  },
+  "entity": {
+    "button": {
+      "manual_update": { "name": "手动更新" }
+    },
+    "sensor": {
+      "account": { "name": "账户信息" },
+      "daily_usage": { "name": "31天用气" },
+      "monthly_usage": { "name": "月用气" },
+      "payment_records": { "name": "缴费记录" },
+      "gas_tier": { "name": "阶梯气价" },
+      "request_status": { "name": "数据请求状态" },
+      "gas_fee": { "name": "应收气费" },
+      "owe_amount": { "name": "欠费金额" },
+      "meter_balance": { "name": "远传表余额" },
+      "last_reading": { "name": "上次读数" },
+      "latest_daily_volume": { "name": "最近一天用气" },
+      "last_communication": { "name": "表具通讯时间" }
+    }
+  }
+}

@@ -1,0 +1,21 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+
+# 本地登录态缓存（含 token，勿提交）
+kunlun_gas_token.json
+kunlun_gas_token.json.*
+*.broken
+
+# 抓包与本地配置（含个人账户信息，勿提交）
+*.har
+gas-env.json
+
+# 编辑器 / 系统
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db

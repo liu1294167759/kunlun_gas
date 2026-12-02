@@ -1,0 +1,13 @@
+{
+  "domain": "kunlun_gas",
+  "name": "昆仑燃气",
+  "codeowners": [],
+  "config_flow": true,
+  "dependencies": ["http"],
+  "documentation": "https://github.com/liu1294167759/kunlun_gas",
+  "issue_tracker": "https://github.com/liu1294167759/kunlun_gas/issues",
+  "integration_type": "hub",
+  "iot_class": "cloud_polling",
+  "requirements": [],
+  "version": "1.0.0"
+}

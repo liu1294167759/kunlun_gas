@@ -1,0 +1,117 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Kunlun Gas",
+        "description": "Fill in your gas account. The WeChat code is the `?code=` value of the gas H5 page URL and expires; update it here or in options when needed.",
+        "data": {
+          "mdm_code": "Gas company code",
+          "mdm_ou_id": "Organization ID",
+          "wx_code": "WeChat authorization code",
+          "user_code": "Customer code (optional)",
+          "badge_number": "Meter number (optional)",
+          "scan_interval": "Update interval (hours)",
+          "cookie": "Cookie"
+        },
+        "data_description": {
+          "wx_code": "Required. Take it from the ?code= parameter of the gas H5 link. It expires.",
+          "mdm_code": "Required. e.g. 9AK2 (Jingmen)",
+          "mdm_ou_id": "Required. e.g. 131800 (Jingmen)",
+          "cookie": "Required. Paste the full Cookie header from your capture, e.g. Hm_lvt_50d2ea955bb5f06c911650db86967029=1794984889,1796178325; HMACCOUNT=EF228209398E41B2; Hm_lpvt_50d2ea955bb5f06c911650db86967029=1796214532"
+        }
+      },
+      "reauth_confirm": {
+        "title": "Reauthorize Kunlun Gas",
+        "description": "The session of account {user_code} has expired. Enter a new WeChat authorization code.",
+        "data": {
+          "wx_code": "WeChat authorization code"
+        }
+      }
+    },
+    "error": {
+      "invalid_auth": "The WeChat code is invalid or expired",
+      "cannot_connect": "Cannot reach the gas server",
+      "unknown": "Unexpected error, check the logs",
+      "required": "This field is required"
+    },
+    "abort": {
+      "already_configured": "This gas account is already configured",
+      "reauth_successful": "Reauthorization successful"
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Kunlun Gas options",
+        "description": "Current account {user_code} (company {mdm_code}). Leave the WeChat code empty to keep it; filling it will trigger a new login.",
+        "data": {
+          "wx_code": "New WeChat code (leave empty to keep)",
+          "user_code": "Customer code",
+          "badge_number": "Meter number",
+          "scan_interval": "Data update interval (hours)",
+          "months": "Months of monthly usage (1-24)",
+          "pay_size": "Number of payment records (1-50)",
+          "refresh_interval": "Token refresh interval (hours)",
+          "skip_hours": "Hours to skip",
+          "cookie": "Custom Cookie"
+        },
+        "data_description": {
+          "scan_interval": "How often to fetch gas data, 1-48 hours, default 6.",
+          "months": "Months of monthly usage to collect, 1-24. The API returns at most 6 months per call; the integration splits the range automatically.",
+          "pay_size": "How many payment records to fetch, 1-50.",
+          "refresh_interval": "How often to refresh token and access_token, 1-24 hours, default 1.",
+          "skip_hours": "Numbers 0-23 separated by commas, default 1,2,3,4,5,6. When a scheduled run falls in these hours it is skipped: no token refresh and no data fetch. Leave empty to disable skipping.",
+          "cookie": "Cookie header sent with requests. Default X-Mdm-Code=9AK2 (Jingmen); use the value from your own capture if different."
+        }
+      }
+    },
+    "error": {
+      "invalid_hours": "Use numbers 0-23 separated by commas"
+    }
+  },
+  "entity": {
+    "sensor": {
+      "account": {
+        "name": "Account"
+      },
+      "daily_usage": {
+        "name": "31-day usage"
+      },
+      "monthly_usage": {
+        "name": "Monthly usage"
+      },
+      "payment_records": {
+        "name": "Payment records"
+      },
+      "gas_tier": {
+        "name": "Gas tier"
+      },
+      "gas_fee": {
+        "name": "Gas fee due"
+      },
+      "owe_amount": {
+        "name": "Outstanding amount"
+      },
+      "meter_balance": {
+        "name": "Meter balance"
+      },
+      "last_reading": {
+        "name": "Last reading"
+      },
+      "latest_daily_volume": {
+        "name": "Latest daily usage"
+      },
+      "last_communication": {
+        "name": "Meter last communication"
+      },
+      "request_status": {
+        "name": "Data request status"
+      }
+    },
+    "button": {
+      "manual_update": {
+        "name": "Manual update"
+      }
+    }
+  }
+}
