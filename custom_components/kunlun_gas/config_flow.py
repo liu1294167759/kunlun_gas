@@ -98,18 +98,24 @@ class KunlunGasConfigFlow(ConfigFlow, domain=DOMAIN):
         errors: dict[str, str] = {}
         if user_input is not None:
             wx_code = str(user_input.get(CONF_WX_CODE, "")).strip()
+            refresh_token = str(user_input.get(CONF_REFRESH_TOKEN, "")).strip()
+            access_token = str(user_input.get(CONF_ACCESS_TOKEN, "")).strip()
             mdm_code = str(user_input.get(CONF_MDM_CODE, "")).strip()
             mdm_ou_id = str(user_input.get(CONF_MDM_OU_ID, "")).strip()
             cookie = str(user_input.get(CONF_COOKIE, "")).strip()
 
+            # 基础必填项
             for key, value in (
-                (CONF_WX_CODE, wx_code),
                 (CONF_MDM_CODE, mdm_code),
                 (CONF_MDM_OU_ID, mdm_ou_id),
                 (CONF_COOKIE, cookie),
             ):
                 if not value:
                     errors[key] = "required"
+
+            # 新增规则：wx_code、refresh_token 至少要有一个
+            if not wx_code and not refresh_token:
+                errors["base"] = "auth_missing"
 
             if not errors:
                 api = KunlunGasApi(
@@ -120,6 +126,8 @@ class KunlunGasConfigFlow(ConfigFlow, domain=DOMAIN):
                     cookie=cookie,
                     user_code=user_input.get(CONF_USER_CODE, ""),
                     badge_number=user_input.get(CONF_BADGE_NUMBER, ""),
+                    access_token=access_token,
+                    refresh_token=refresh_token,
                 )
                 try:
                     await api.async_fetch_all()
@@ -154,7 +162,9 @@ class KunlunGasConfigFlow(ConfigFlow, domain=DOMAIN):
             step_id="user",
             data_schema=vol.Schema(
                 {
-                    vol.Required(CONF_WX_CODE, default=""): str,
+                    vol.Optional(CONF_WX_CODE, default=""): str,
+                    vol.Optional(CONF_REFRESH_TOKEN, default=""): str,
+                    vol.Optional(CONF_ACCESS_TOKEN, default=""): str,
                     vol.Required(CONF_MDM_CODE, default=""): str,
                     vol.Required(CONF_MDM_OU_ID, default=""): str,
                     vol.Required(CONF_COOKIE, default=""): str,
@@ -218,7 +228,6 @@ class KunlunGasConfigFlow(ConfigFlow, domain=DOMAIN):
     @staticmethod
     @callback
     def async_get_options_flow(config_entry: ConfigEntry) -> KunlunGasOptionsFlow:
-        # 兼容不同 HA 版本：新版 OptionsFlow 不接受 config_entry 参数
         try:
             return KunlunGasOptionsFlow()
         except TypeError:
@@ -226,7 +235,7 @@ class KunlunGasConfigFlow(ConfigFlow, domain=DOMAIN):
 
 
 class KunlunGasOptionsFlow(OptionsFlow):
-    """修改刷新间隔、户号、表号和微信 code。"""
+    """修改刷新间隔、户号、表号、凭证。"""
 
     async def async_step_init(self, user_input=None) -> ConfigFlowResult:
         entry = self.config_entry
@@ -241,11 +250,19 @@ class KunlunGasOptionsFlow(OptionsFlow):
             if not errors:
                 new_data = dict(entry.data)
                 wx_code = user_input.get(CONF_WX_CODE, "").strip()
+                refresh_token = user_input.get(CONF_REFRESH_TOKEN, "").strip()
+                access_token = user_input.get(CONF_ACCESS_TOKEN, "").strip()
+
+                # 如果填入新 wx_code，清空旧凭证，走微信登录
                 if wx_code:
                     new_data[CONF_WX_CODE] = wx_code
                     new_data[CONF_TOKEN] = ""
                     new_data[CONF_ACCESS_TOKEN] = ""
                     new_data[CONF_REFRESH_TOKEN] = ""
+                else:
+                    new_data[CONF_REFRESH_TOKEN] = refresh_token
+                    new_data[CONF_ACCESS_TOKEN] = access_token
+
                 new_data[CONF_USER_CODE] = user_input.get(CONF_USER_CODE, "")
                 new_data[CONF_BADGE_NUMBER] = user_input.get(CONF_BADGE_NUMBER, "")
                 new_data[CONF_COOKIE] = (
@@ -268,7 +285,9 @@ class KunlunGasOptionsFlow(OptionsFlow):
             step_id="init",
             data_schema=vol.Schema(
                 {
-                    vol.Optional(CONF_WX_CODE, default=""): str,
+                    vol.Optional(CONF_WX_CODE, default=entry.data.get(CONF_WX_CODE, "")): str,
+                    vol.Optional(CONF_REFRESH_TOKEN, default=entry.data.get(CONF_REFRESH_TOKEN, "")): str,
+                    vol.Optional(CONF_ACCESS_TOKEN, default=entry.data.get(CONF_ACCESS_TOKEN, "")): str,
                     vol.Optional(
                         CONF_USER_CODE, default=entry.data.get(CONF_USER_CODE, "")
                     ): str,
