@@ -5,9 +5,11 @@
         "title": "昆仑燃气",
         "description": "填写燃气账户信息。微信授权 code 从燃气 H5 页面链接里 `?code=` 后面获取，会过期，失效后可重新添加或在选项里更新。",
         "data": {
-          "wx_code": "微信授权 code",
+          "wx_code": "微信授权 code（可选）",
           "mdm_code": "燃气公司编码",
           "mdm_ou_id": "机构 ID",
+          "refresh_token": "Refresh Token（可选）",
+          "access_token": "Access Token（可选）",
           "cookie": "Cookie",
           "user_code": "户号（可选）",
           "badge_number": "表号（可选）",
@@ -46,6 +48,8 @@
         "description": "当前账户 {user_code}（燃气公司 {mdm_code}）。微信 code 留空表示不修改；填写后会重新登录。",
         "data": {
           "wx_code": "新的微信授权 code（留空不修改）",
+          "refresh_token": "Refresh Token（可选）",
+          "access_token": "Access Token（可选）",
           "user_code": "户号",
           "badge_number": "表号",
           "cookie": "自定义 Cookie",
